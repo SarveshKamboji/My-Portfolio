@@ -1,0 +1,945 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvesh Kamboji - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(79, 70, 229, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .skill-pill {
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-bg span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 50%;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8b5cf6;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 50%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            animation: progress 1.5s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #fff;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .scroll-down {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <span style="top: 20%; left: 10%; width: 15px; height: 15px; animation-delay: 0s;"></span>
+        <span style="top: 80%; left: 20%; width: 25px; height: 25px; animation-delay: 2s;"></span>
+        <span style="top: 40%; left: 40%; width: 20px; height: 20px; animation-delay: 4s;"></span>
+        <span style="top: 60%; left: 70%; width: 30px; height: 30px; animation-delay: 6s;"></span>
+        <span style="top: 10%; left: 80%; width: 15px; height: 15px; animation-delay: 8s;"></span>
+        <span style="top: 30%; left: 60%; width: 25px; height: 25px; animation-delay: 10s;"></span>
+        <span style="top: 70%; left: 30%; width: 20px; height: 20px; animation-delay: 12s;"></span>
+        <span style="top: 50%; left: 50%; width: 30px; height: 30px; animation-delay: 14s;"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">SK</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-slate-200 hover:text-white transition-all">Home</a>
+                <a href="#about" class="nav-link text-slate-200 hover:text-white transition-all">About</a>
+                <a href="#skills" class="nav-link text-slate-200 hover:text-white transition-all">Skills</a>
+                <a href="#education" class="nav-link text-slate-200 hover:text-white transition-all">Education</a>
+                <a href="#projects" class="nav-link text-slate-200 hover:text-white transition-all">Projects</a>
+                <a href="#contact" class="nav-link text-slate-200 hover:text-white transition-all">Contact</a>
+            </div>
+            <button class="md:hidden text-white" id="menu-toggle">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-md w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="text-slate-200 hover:text-white transition-all">Home</a>
+                <a href="#about" class="text-slate-200 hover:text-white transition-all">About</a>
+                <a href="#skills" class="text-slate-200 hover:text-white transition-all">Skills</a>
+                <a href="#education" class="text-slate-200 hover:text-white transition-all">Education</a>
+                <a href="#projects" class="text-slate-200 hover:text-white transition-all">Projects</a>
+                <a href="#contact" class="text-slate-200 hover:text-white transition-all">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-16">
+        <div class="container mx-auto px-4 py-16 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="gradient-text">Sarvesh Kamboji</span></h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-6">
+                    <span id="typed-text"></span><span class="cursor"></span>
+                </h2>
+                <p class="text-slate-300 mb-8 text-lg">Passionate tech enthusiast with a strong foundation in AI, Machine Learning, and Full Stack Development.</p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="btn-gradient px-6 py-3 rounded-full text-white font-medium">Contact Me</a>
+                    <a href="#projects" class="px-6 py-3 rounded-full text-white font-medium border border-slate-500 hover:border-white transition-all">View Projects</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 animate-pulse"></div>
+                    <div class="absolute inset-2 rounded-full bg-slate-900 flex items-center justify-center">
+                        <svg class="w-40 h-40 md:w-48 md:h-48 text-slate-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-down">
+            <a href="#about" class="text-white">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">About Me</span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-semibold mb-4">Career Objective</h3>
+                        <p class="text-slate-300 mb-6">
+                            Passionate tech enthusiast with a strong foundation in AI, Machine Learning, and Full Stack Development. 
+                            Skilled in building intelligent systems and dynamic web applications using Java, C++, JavaScript, SQL, and MongoDB. 
+                            Quick learner and problem-solver, eager to contribute to innovative, real-world solutions.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Areas of Interest</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="skill-pill px-4 py-2 bg-blue-600/30 border border-blue-500/50 rounded-full">Machine Learning</span>
+                            <span class="skill-pill px-4 py-2 bg-purple-600/30 border border-purple-500/50 rounded-full">Natural Language Processing</span>
+                            <span class="skill-pill px-4 py-2 bg-indigo-600/30 border border-indigo-500/50 rounded-full">Full Stack Development</span>
+                            <span class="skill-pill px-4 py-2 bg-blue-600/30 border border-blue-500/50 rounded-full">Reinforcement Learning</span>
+                            <span class="skill-pill px-4 py-2 bg-purple-600/30 border border-purple-500/50 rounded-full">Data Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-10" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-semibold mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-300">Tadpatri, Andhra Pradesh, 515411</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-300">9912225297</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-300">kambojisarvesh2005@gmail.com</p>
+                                    <p class="text-slate-300">227003063@sastra.ac.in</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <a href="https://www.linkedin.com/in/sarvesh-kamboji-1bab6a2b4/" target="_blank" class="text-slate-300 hover:text-white transition-all">linkedin.com/in/sarvesh-kamboji-1bab6a2b4/</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <div>
+                                    <a href="https://github.com/SarveshKamboji" target="_blank" class="text-slate-300 hover:text-white transition-all">github.com/SarveshKamboji</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">My Skills</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Frontend Skills -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Frontend Development</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>HTML</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>CSS</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>JavaScript</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-server text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Backend Development</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Python</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Java</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>C++</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Skills -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Databases</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MySQL</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MongoDB</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning Skills -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-brain text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Machine Learning</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Classification Techniques</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Regression Techniques</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>CNN</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Skills -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-plus text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Additional Skills</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Data Structures & Algorithms</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Problem Solving</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="progress-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="card p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-certificate text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Certifications</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            SQL (SimpliLearn)
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            Machine Learning (SimpliLearn)
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            Python and Django Frame Works (Udemy)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">Education</span>
+            </h2>
+            <div class="max-w-3xl mx-auto">
+                <!-- SASTRA University -->
+                <div class="timeline-item pb-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card p-8 rounded-2xl">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold gradient-text">SASTRA UNIVERSITY</h3>
+                            <span class="text-slate-400">2023 - Ongoing</span>
+                        </div>
+                        <h4 class="text-lg mb-2">B. Tech in Computer Science Engineering (AI & DS)</h4>
+                        <p class="text-slate-300 mb-2">Thanjavur, Tamil Nadu</p>
+                        <div class="flex items-center">
+                            <span class="text-slate-300 mr-2">CGPA:</span>
+                            <span class="bg-blue-600/30 border border-blue-500/50 px-3 py-1 rounded-full text-sm">9.28</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sri Chaitanya Junior College -->
+                <div class="timeline-item pb-12" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card p-8 rounded-2xl">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold gradient-text">SRI CHAITANYA JUNIOR COLLEGE</h3>
+                            <span class="text-slate-400">2021 - 2023</span>
+                        </div>
+                        <h4 class="text-lg mb-2">Intermediate MPC</h4>
+                        <p class="text-slate-300 mb-2">Vijayawada, Andhra Pradesh</p>
+                        <div class="flex items-center">
+                            <span class="text-slate-300 mr-2">Percentage:</span>
+                            <span class="bg-purple-600/30 border border-purple-500/50 px-3 py-1 rounded-full text-sm">94.4%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRR Secondary School -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card p-8 rounded-2xl">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold gradient-text">CRR SECONDARY SCHOOL</h3>
+                            <span class="text-slate-400">2020 - 2021</span>
+                        </div>
+                        <h4 class="text-lg mb-2">Secondary School Certificate (SSC)</h4>
+                        <p class="text-slate-300 mb-2">Kurnool, Andhra Pradesh</p>
+                        <div class="flex items-center">
+                            <span class="text-slate-300 mr-2">Percentage:</span>
+                            <span class="bg-indigo-600/30 border border-indigo-500/50 px-3 py-1 rounded-full text-sm">91%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">My Projects</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- YouTube Clone Project -->
+                <div class="project-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 bg-gradient-to-r from-red-600 to-red-800 flex items-center justify-center">
+                        <i class="fab fa-youtube text-8xl text-white opacity-30"></i>
+                    </div>
+                    <div class="project-overlay p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-3">YouTube Clone</h3>
+                        <p class="mb-4">A YouTube clone built using HTML, CSS, JavaScript and the YouTube Data API. Features video search, playback, and a responsive UI that mimics the core functionality of YouTube.</p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">CSS</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">YouTube API</span>
+                        </div>
+                        <a href="#" class="btn-gradient px-6 py-2 rounded-full inline-block">View Project</a>
+                    </div>
+                    <div class="p-6 bg-slate-900">
+                        <h3 class="text-xl font-bold mb-2">YouTube Clone</h3>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-3 py-1 bg-red-600/30 border border-red-500/50 rounded-full text-xs">HTML</span>
+                            <span class="px-3 py-1 bg-blue-600/30 border border-blue-500/50 rounded-full text-xs">CSS</span>
+                            <span class="px-3 py-1 bg-yellow-600/30 border border-yellow-500/50 rounded-full text-xs">JavaScript</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">A responsive YouTube clone with search and playback functionality</p>
+                    </div>
+                </div>
+
+                <!-- House Value Prediction Project -->
+                <div class="project-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 bg-gradient-to-r from-blue-600 to-purple-800 flex items-center justify-center">
+                        <i class="fas fa-home text-8xl text-white opacity-30"></i>
+                    </div>
+                    <div class="project-overlay p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-3">House Value Prediction</h3>
+                        <p class="mb-4">A machine learning model to predict house prices based on various features such as location, size, and number of rooms. Includes data preprocessing, exploratory data analysis (EDA), and training using regression algorithms.</p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Machine Learning</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Data Analysis</span>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Regression</span>
+                        </div>
+                        <a href="#" class="btn-gradient px-6 py-2 rounded-full inline-block">View Project</a>
+                    </div>
+                    <div class="p-6 bg-slate-900">
+                        <h3 class="text-xl font-bold mb-2">House Value Prediction</h3>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="px-3 py-1 bg-blue-600/30 border border-blue-500/50 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 bg-purple-600/30 border border-purple-500/50 rounded-full text-xs">Machine Learning</span>
+                            <span class="px-3 py-1 bg-green-600/30 border border-green-500/50 rounded-full text-xs">Data Analysis</span>
+                        </div>
+                        <p class="text-slate-400 text-sm">ML model for accurate house price predictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Curricular Activities -->
+    <section class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">Extra Curricular Activities</span>
+            </h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="card p-8 rounded-2xl" data-aos="fade-up">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4">
+                            <i class="fas fa-music text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Swarag Club of SASTRA University</h3>
+                    </div>
+                    <p class="text-slate-300">Active member of the Swarag Club at SASTRA University, participating in various cultural and musical activities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="gradient-text">Get In Touch</span>
+            </h2>
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="card p-8 rounded-2xl h-full">
+                        <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-400">Email</p>
+                                    <p class="text-slate-200">kambojisarvesh2005@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-400">Phone</p>
+                                    <p class="text-slate-200">9912225297</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-400">Location</p>
+                                    <p class="text-slate-200">Tadpatri, Andhra Pradesh, 515411</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="text-lg font-medium mb-4">Connect with me</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://www.linkedin.com/in/sarvesh-kamboji-1bab6a2b4/" target="_blank" class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center hover:scale-110 transition-transform">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="https://github.com/SarveshKamboji" target="_blank" class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center hover:scale-110 transition-transform">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="mailto:kambojisarvesh2005@gmail.com" class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center hover:scale-110 transition-transform">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-semibold mb-6">Send Me a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm text-slate-400 mb-1">Name</label>
+                                <input type="text" id="name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm text-slate-400 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors" placeholder="Your Email">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm text-slate-400 mb-1">Subject</label>
+                                <input type="text" id="subject" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors" placeholder="Subject">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm text-slate-400 mb-1">Message</label>
+                                <textarea id="message" rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors" placeholder="Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="btn-gradient w-full py-3 rounded-lg font-medium">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-900 border-t border-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold mb-4">
+                <span class="gradient-text">Sarvesh Kamboji</span>
+            </h3>
+            <p class="text-slate-400 mb-6">AI & Machine Learning Enthusiast | Full Stack Developer</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://www.linkedin.com/in/sarvesh-kamboji-1bab6a2b4/" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="https://github.com/SarveshKamboji" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="mailto:kambojisarvesh2005@gmail.com" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+            </div>
+            <p class="text-slate-500 text-sm">&copy; 2025 Sarvesh Kamboji. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Typing effect
+            const roles = ["AI & ML Enthusiast", "Full Stack Developer", "Computer Science Student"];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typedTextElement = document.getElementById('typed-text');
+            
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    typedTextElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typedTextElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                
+                let typingSpeed = isDeleting ? 80 : 150;
+                
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    typingSpeed = 1500; // Pause at end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typingSpeed = 500; // Pause before typing next
+                }
+                
+                setTimeout(typeEffect, typingSpeed);
+            }
+            
+            typeEffect();
+
+            // Form submission
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // Simple validation
+                if (!name || !email || !message) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // In a real application, you would send this data to a server
+                alert('Thank you for your message! I will get back to you soon.');
+                contactForm.reset();
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9512e37e719bff74',t:'MTc1MDE2Njg5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
